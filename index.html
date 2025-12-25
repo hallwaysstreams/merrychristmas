@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas from Hallways Streams</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a3d2f 0%, #0d5d4a 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .christmas-card {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .snowflakes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .snowflake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-10px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        
+        .header {
+            background: linear-gradient(to right, #b91c1c, #dc2626);
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header h1 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header h2 {
+            font-weight: 300;
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #fbbf24;
+        }
+        
+        .message-box p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .message-box .signature {
+            text-align: right;
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 2rem;
+            color: #fbbf24;
+            margin-top: 20px;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .share-section {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+        }
+        
+        .share-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .share-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #25D366;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .share-button:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        .share-button i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .whatsapp-note {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .message-box p {
+                font-size: 1.1rem;
+            }
+            
+            .feature {
+                min-width: 100%;
+            }
+        }
+        
+        /* Christmas decorations */
+        .christmas-tree {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: #16a34a;
+            z-index: 1;
+            opacity: 0.7;
+        }
+        
+        .ornaments {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            z-index: 1;
+        }
+        
+        .ornaments i {
+            margin-right: 10px;
+            color: #dc2626;
+        }
+        
+        .holly {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: #16a34a;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="christmas-card">
+        <div class="snowflakes" id="snowflakes"></div>
+        
+        <div class="ornaments">
+            <i class="fas fa-candy-cane"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-gift"></i>
+        </div>
+        
+        <div class="header">
+            <h1>Merry Christmas!</h1>
+            <h2>From all of us at Hallways Streams</h2>
+        </div>
+        
+        <div class="content">
+            <div class="message-box">
+                <p>Dear Valued Customer,</p>
+                <p>As the festive season sparkles around us, we wanted to take a moment to express our heartfelt gratitude for your continued support and trust in Hallways Streams.</p>
+                <p>May this Christmas fill your home with joy, your heart with love, and your life with laughter. Wishing you a holiday season that's merry and bright, and a New Year filled with peace, prosperity, and success.</p>
+                <p>Thank you for being part of our journey. We look forward to serving you in the coming year!</p>
+                <div class="signature">Merry Christmas!</div>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-heart"></i>
+                    <h3>Heartfelt Wishes</h3>
+                    <p>Sending you warm wishes for the holiday season</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-gifts"></i>
+                    <h3>Season's Greetings</h3>
+                    <p>May your holidays be filled with joy and happiness</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-star"></i>
+                    <h3>Shining Bright</h3>
+                    <p>Thank you for making our year brighter</p>
+                </div>
+            </div>
+            
+                   <div class="holly">
+            <i class="fas fa-holly-berry"></i>
+        </div>
+        
+        <div class="christmas-tree">
+            <i class="fas fa-tree"></i>
+        </div>
+        
+        <div class="footer">
+            <p>Wishing you a wonderful holiday season from the entire Hallways Streams team</p>
+            <p>© Hallways Streams <span id="current-year"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Create snowflakes
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeCount = 50;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                
+                // Random size between 2px and 8px
+                const size = Math.random() * 6 + 2;
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                
+                // Random position
+                snowflake.style.left = `${Math.random() * 100}%`;
+                
+                // Random opacity
+                snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                // Random animation duration between 5 and 15 seconds
+                const duration = Math.random() * 10 + 5;
+                snowflake.style.animationDuration = `${duration}s`;
+                
+                // Random animation delay
+                const delay = Math.random() * 5;
+                snowflake.style.animationDelay = `${delay}s`;
+                
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+        
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+                          // Initialize snowflakes when page loads
+        window.addEventListener('DOMContentLoaded', createSnowflakes);
+        
+        // Add some interactive effects
+        document.querySelectorAll('.feature').forEach(feature => {
+            feature.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            feature.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
